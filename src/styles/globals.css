@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Runtime palette: light values on :root, dark overrides on .dark (toggled on <html>). */
+:root {
+  --canvas: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --border: #e5e7eb;
+  --fg: #111827;
+  --muted: #4b5563;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #dbeafe;
+  --primary-fg: #ffffff;
+
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --warning: #ea580c;
+  --warning-soft: #ffedd5;
+  --danger: #dc2626;
+  --danger-soft: #fee2e2;
+  --info: #0284c7;
+  --info-soft: #e0f2fe;
+  --accent: #7c3aed;
+  --accent-soft: #ede9fe;
+
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0f172a;
+  --surface: #111b2e;
+  --surface-2: #17233a;
+  --border: #2a3851;
+  --fg: #e2e8f0;
+  --muted: #94a3b8;
+
+  --primary: #4680ff;
+  --primary-hover: #3a70ea;
+  --primary-soft: #1a2f58;
+  --primary-fg: #ffffff;
+
+  --success: #22c55e;
+  --success-soft: #0d2a1f;
+  --warning: #f59e0b;
+  --warning-soft: #3a2a0b;
+  --danger: #ef4444;
+  --danger-soft: #4a1d26;
+  --info: #38bdf8;
+  --info-soft: #0c2d48;
+  --accent: #a78bfa;
+  --accent-soft: #2b1d4b;
+
+  color-scheme: dark;
+}
+
+/* Design tokens exposed as Tailwind utilities, e.g. bg-surface, text-muted, border-border. */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-fg: var(--primary-fg);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@theme {
+  --animate-progress: progress 1.2s ease-in-out infinite;
+
+  @keyframes progress {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-canvas text-fg antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.45);
+  }
+}
